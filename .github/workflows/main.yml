@@ -28,3 +28,4 @@ jobs:
           name: Arpgore-ilator-VST3
           path: build/Arpgorilator_artefacts/Release/VST3/
           if-no-files-found: error
+          
