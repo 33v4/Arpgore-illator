@@ -1,0 +1,30 @@
+name: Build Windows VST3
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DBUILD_TESTS=ON
+
+      - name: Build Release
+        run: cmake --build build --config Release --parallel
+
+      - name: Run DSP tests
+        run: ./build/DspTest_artefacts/Release/DspTest.exe
+        shell: bash
+
+      - name: Upload VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: Arpgore-ilator-VST3
+          path: build/Arpgorilator_artefacts/Release/VST3/
+          if-no-files-found: error
